@@ -15,7 +15,9 @@ AI_API_URL=https://runberry-694004167309.us-east4.run.app
 ```
 
 `AI_API_URL` is server-only. The adapter also accepts the older `NEXT_PUBLIC_API_URL`
-for compatibility. Restart Next.js after changing environment variables. Sign in at
+for compatibility. Older Supabase setups may use `NEXT_PUBLIC_SUPABASE_ANON_KEY`;
+that name is also accepted as a fallback. Restart Next.js after changing environment
+variables. Sign in at
 http://localhost:3000 using a Supabase account.
 
 ## AI request flow
@@ -25,6 +27,8 @@ The first question creates a backend conversation, then sends the question to
 ID as `X-User-ID`. They never trust a user ID supplied by the browser. Conversation
 creation configures the Revolutionary War instructions through AI Infra's
 `PUT /me/system-prompt` endpoint rather than adding them to every user message.
+New conversations use the AI Infra `education` domain required by the current
+backend contract.
 
 The server reads the SSE response and returns its final answer as `{ reply }`.
 Replies display as Markdown. Backend calls have a 60-second timeout and a 2 MiB
