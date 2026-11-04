@@ -8,6 +8,7 @@ export class AIError extends Error {
 }
 
 export const MAX_MESSAGE_LENGTH = 10000;
+export const AI_DOMAIN = 'education';
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 
 export async function readResponse(response) {
@@ -131,7 +132,7 @@ export async function createAIConversation({ userId, title, signal }) {
     userId, body: { prompt: SYSTEM_PROMPT }, method: 'PUT', signal,
   }, readResponse);
   return callAI('/conversations', {
-    userId, body: { title }, signal,
+    userId, body: { domain: AI_DOMAIN, title }, signal,
   }, async (response) => {
     let data;
     try { data = JSON.parse(await readResponse(response)); }

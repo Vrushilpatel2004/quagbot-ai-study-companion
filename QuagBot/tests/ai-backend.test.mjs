@@ -43,6 +43,7 @@ test('local HTTP integration: forwards identity and conversation, handles retrie
       res.writeHead(200, { 'Content-Type': 'application/json' }); res.end('{}');
     } else if (req.url === '/conversations') {
       if (failCreate) { failCreate = false; res.writeHead(503); res.end('private internal error'); return; }
+      assert.equal(JSON.parse(body).domain, 'education');
       res.writeHead(201, { 'Content-Type': 'application/json' });
       res.end('{"id":"backend-conversation-1"}');
     } else if (req.url === '/chat/stream') {
